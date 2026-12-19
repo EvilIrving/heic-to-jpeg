@@ -1,0 +1,54 @@
+# HEIC to JPEG
+
+> Native cross-platform desktop app and CLI for offline batch HEIC/HEIF image conversion to JPEG or PNG, built in pure Go with NSGo v0.7.0, nsgo-ui, and zero-CGO gen2brain/heic.
+
+- Module: `github.com/EvilIrving/heic-to-jpeg`
+- Version: `2.0.0`
+- App ID: `me.evilirving.heictojpeg`
+- Targets: `macos_arm64`, `macos_x64`, `windows_x64`, `windows_arm64`, `linux_x64`, `linux_arm64`
+- Website: `https://evilirving.github.io/heic-to-jpeg/`
+- License: MIT
+
+## Docs
+
+- [README.md](README.md): User-facing English overview, download link, features, and CLI usage.
+- [README.zh-CN.md](README.zh-CN.md): User-facing Simplified Chinese documentation.
+- [ARCHITECTURE.md](ARCHITECTURE.md): Package architecture, concurrency model, agent bridge design, website layout, build instructions, and verification strategy.
+- [AGENTS.md](AGENTS.md) (`CLAUDE.md` symlink): Coding agent rules, doc index, invariants, and verification gates.
+- [CHANGELOG.md](CHANGELOG.md): Release history.
+
+## Key Source Files
+
+- [main.go](main.go): Entrypoint dispatching headless CLI mode vs. `nsgo.Run(Root)`.
+- [cli.go](cli.go): CLI flags (`-in`, `-out`, `-format`, `-quality`, `-max-dim`, `-workers`, `-version`) and batch execution.
+- [app.go](app.go): Native NSGo + `nsgo-ui` desktop GUI with `agent.Bridge`, MCP registration, drag-and-drop, native pickers, bilingual EN/ZH toggle, and Light/Dark themes.
+- [app_test.go](app_test.go): Headless `nsgotest`, `contract.CheckPattern`, `contract.CheckAgentReady`, and CLI integration tests.
+- [internal/converter/converter.go](internal/converter/converter.go): Zero-CGO HEIC/HEIF/JPEG/PNG/GIF decoder, JPEG/PNG encoder, concurrent worker pool, directory/beside-original exporters, and ZIP bundler.
+- [internal/converter/exif.go](internal/converter/exif.go): Pure-Go JPEG EXIF orientation reader and upright transform.
+- [internal/converter/resize.go](internal/converter/resize.go): Pure-Go aspect-preserving downscaler.
+- [nsgo.yaml](nsgo.yaml): NSGo build manifest and desktop target matrix.
+- [locales/en.yaml](locales/en.yaml): English ICU MessageFormat catalog.
+- [locales/zh-Hans.yaml](locales/zh-Hans.yaml): Simplified Chinese ICU MessageFormat catalog.
+- [website/index.html](website/index.html): Official bilingual static landing page.
+- [website/privacy.html](website/privacy.html): Official bilingual local-first privacy policy.
+- [website/styles.css](website/styles.css): Self-contained responsive stylesheet with Light and Dark themes.
+- [.github/workflows/pages.yml](.github/workflows/pages.yml): GitHub Pages deployment workflow for `website/`.
+
+## CLI Quick Reference
+
+```sh
+# Convert a single HEIC photo to JPEG (quality 90)
+heic-to-jpeg -in photo.heic -out ./converted -format jpeg -quality 90
+
+# Batch convert a folder to PNG and bundle into a ZIP archive
+heic-to-jpeg -in ./photos -out ./converted.zip -format png -max-dim 2048
+```
+
+## Verification
+
+```sh
+GOWORK=off go test -race ./...
+GOWORK=off go tool nsgo check -target macos_arm64,macos_x64,windows_x64,windows_arm64,linux_x64,linux_arm64
+GOWORK=off go tool nsgo test ./...
+GOWORK=off go tool nsgo build -target macos_arm64 -skip-installers macos
+```
