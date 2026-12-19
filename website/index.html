@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HEIC to JPEG — Offline Photo Converter for Mac, Windows &amp; Linux</title>
+  <meta name="description" content="Free, open-source offline desktop converter for turning iPhone HEIC and HEIF photos into JPEG or PNG in batches on macOS, Windows, and Linux. Photos never leave your computer.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+  <link rel="canonical" href="https://evilirving.github.io/heic-to-jpeg/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HEIC to JPEG — Offline Photo Converter">
+  <meta property="og:description" content="Convert iPhone HEIC and HEIF photos to JPEG or PNG in batches right on your computer. 100% offline, free, and open source for macOS, Windows, and Linux.">
+  <meta property="og:url" content="https://evilirving.github.io/heic-to-jpeg/">
+  <meta property="og:image" content="https://evilirving.github.io/heic-to-jpeg/assets/banner.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="HEIC to JPEG — Offline Photo Converter">
+  <meta name="twitter:description" content="Convert iPhone HEIC photos to JPEG or PNG offline on macOS, Windows, and Linux. Free and MIT open source.">
+  <meta name="twitter:image" content="https://evilirving.github.io/heic-to-jpeg/assets/banner.png">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    (function () {
+      var savedLang = null;
+      var savedTheme = null;
+      try {
+        savedLang = localStorage.getItem("heic-to-jpeg-lang");
+        savedTheme = localStorage.getItem("heic-to-jpeg-theme");
+      } catch (_) {}
+      var lang = savedLang || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh-CN" : "en");
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    })();
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "HEIC to JPEG",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "description": "Free, open-source offline desktop application for converting Apple HEIC and HEIF photos (plus PNG, JPEG, and GIF) to JPEG or PNG in batches on macOS, Windows, and Linux.",
+    "url": "https://evilirving.github.io/heic-to-jpeg/",
+    "downloadUrl": "https://github.com/EvilIrving/heic-to-jpeg/releases/latest",
+    "license": "https://opensource.org/licenses/MIT",
+    "image": "https://evilirving.github.io/heic-to-jpeg/assets/banner.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span class="lang-en">Skip to content</span>
+    <span class="lang-zh">跳到正文</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.png" alt="HEIC to JPEG icon" width="28" height="28">
+        <span>HEIC to JPEG</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">
+          <span class="lang-en">Features</span>
+          <span class="lang-zh">功能</span>
+        </a>
+        <a href="#download">
+          <span class="lang-en">Download</span>
+          <span class="lang-zh">下载</span>
+        </a>
+        <a href="#cli">
+          <span class="lang-en">Command Line</span>
+          <span class="lang-zh">命令行</span>
+        </a>
+        <a href="privacy.html">
+          <span class="lang-en">Privacy</span>
+          <span class="lang-zh">隐私</span>
+        </a>
+        <a href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="control-btn" id="lang-toggle" aria-label="Switch language">
+          <span class="lang-en">中文</span>
+          <span class="lang-zh">EN</span>
+        </button>
+        <button type="button" class="control-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="lang-en" id="theme-label-en">Theme</span>
+          <span class="lang-zh" id="theme-label-zh">主题</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span class="lang-en">100% Offline · Free &amp; Open Source</span>
+          <span class="lang-zh">完全离线 · 免费开源</span>
+        </div>
+
+        <h1>
+          <span class="lang-en">Convert iPhone HEIC photos to JPEG or PNG, right on your computer.</span>
+          <span class="lang-zh">在自己电脑上，把 iPhone HEIC 照片批量转为 JPEG 或 PNG</span>
+        </h1>
+
+        <p class="hero-lead">
+          <span class="lang-en">Drop individual photos or whole folders, set JPEG quality or lossless PNG, and export locally. No uploads, no accounts, and no file limits.</span>
+          <span class="lang-zh">拖入单张照片或整个文件夹，选择 JPEG 画质或无损 PNG，在本机直接导出。不上传云端、不需要账号、没有张数限制。</span>
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://github.com/EvilIrving/heic-to-jpeg/releases/latest">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span class="lang-en">Download for Desktop</span>
+            <span class="lang-zh">下载桌面版</span>
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">
+            <span class="lang-en">View on GitHub</span>
+            <span class="lang-zh">查看源码</span>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="lang-en">macOS · Windows · Linux</span>
+          <span class="lang-zh">支持 macOS · Windows · Linux</span>
+          <span aria-hidden="true">·</span>
+          <span class="lang-en">MIT License</span>
+          <span class="lang-zh">MIT 开源协议</span>
+          <span aria-hidden="true">·</span>
+          <span class="lang-en">English &amp; 简体中文</span>
+          <span class="lang-zh">简体中文 / English</span>
+        </div>
+
+        <div class="banner-frame">
+          <img src="assets/banner.png" alt="HEIC to JPEG offline desktop photo converter" width="1280" height="640">
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">
+            <span class="lang-en">Capabilities</span>
+            <span class="lang-zh">功能细节</span>
+          </p>
+          <h2 class="section-title">
+            <span class="lang-en">Everything needed for daily photo conversion</span>
+            <span class="lang-zh">日常照片转换需要的控制都在这里</span>
+          </h2>
+          <p class="section-desc">
+            <span class="lang-en">Built for personal photo libraries, web uploads, and everyday document workflows without sending files to a remote server.</span>
+            <span class="lang-zh">适合整理个人相册、网页传图和日常办公附件，所有照片都在本机完成转换。</span>
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">100% Local &amp; Offline</span>
+              <span class="lang-zh">全程本机离线</span>
+            </h3>
+            <p>
+              <span class="lang-en">Every photo is decoded and saved directly on your computer. Works with Wi-Fi turned off and requires no sign-in or extra codecs.</span>
+              <span class="lang-zh">解码和导出全部在你的电脑上完成，断网也能正常使用，无需登录，也不需要额外安装解码器。</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">JPEG Quality or Lossless PNG</span>
+              <span class="lang-zh">JPEG 画质与无损 PNG</span>
+            </h3>
+            <p>
+              <span class="lang-en">Accepts .heic, .heif, .hif, PNG, JPEG, and GIF inputs. Export to JPEG with quality from 10 to 100 (default 90) or lossless PNG.</span>
+              <span class="lang-zh">支持输入 .heic、.heif、.hif、PNG、JPEG 和 GIF。可导出画质 10–100（默认 90）的 JPEG，或无损 PNG。</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Optional Resize &amp; Upright Photos</span>
+              <span class="lang-zh">等比缩小与自动摆正方向</span>
+            </h3>
+            <p>
+              <span class="lang-en">Cap the long edge at 4K, 2048 px, Full HD, or 1280 px without upscaling smaller images. Rotated portrait photos are corrected automatically.</span>
+              <span class="lang-zh">可选限制最大边长为 4K、2048 px、Full HD 或 1280 px，不放大原图；竖拍和旋转照片自动校正为正向。</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Folder, Beside Original, or ZIP</span>
+              <span class="lang-zh">三种批量导出方式</span>
+            </h3>
+            <p>
+              <span class="lang-en">Export to any folder, save right beside each source photo without overwriting originals, or bundle the entire batch into one .zip file.</span>
+              <span class="lang-zh">支持导出到指定文件夹、直接保存在原图同目录（不覆盖源文件），或把整批结果打包为单个 .zip 文件。</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Bilingual &amp; Light / Dark Themes</span>
+              <span class="lang-zh">中英双语与浅色 / 深色主题</span>
+            </h3>
+            <p>
+              <span class="lang-en">Switch between English and Simplified Chinese or Light and Dark appearance at any time, and reveal finished files in Finder or Explorer.</span>
+              <span class="lang-zh">随时切换简体中文与英文界面、浅色与深色主题，转换后可在访达或文件资源管理器中直接打开所在目录。</span>
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="4 17 10 11 4 5"></polyline>
+                <line x1="12" y1="19" x2="20" y2="19"></line>
+              </svg>
+            </div>
+            <h3>
+              <span class="lang-en">Built-in Command Line</span>
+              <span class="lang-zh">内置命令行批处理</span>
+            </h3>
+            <p>
+              <span class="lang-en">Use the same executable from your terminal to convert directories, set quality or max dimensions, and package ZIP archives in scripts.</span>
+              <span class="lang-zh">同一个可执行文件也支持终端参数调用，适合在脚本里批量转换文件夹、限制尺寸或直接输出 ZIP。</span>
+            </p>
+          </article>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-item">
+            <span class="spec-label">
+              <span class="lang-en">Input Formats</span>
+              <span class="lang-zh">支持输入</span>
+            </span>
+            <span class="spec-value">HEIC, HEIF, HIF, PNG, JPEG, GIF</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">
+              <span class="lang-en">Output Formats</span>
+              <span class="lang-zh">支持导出</span>
+            </span>
+            <span class="spec-value">JPEG (10–100), PNG</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">
+              <span class="lang-en">Resize Presets</span>
+              <span class="lang-zh">尺寸预设</span>
+            </span>
+            <span class="spec-value">Original, 4K, 2048, 1920, 1280 px</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">
+              <span class="lang-en">Price &amp; License</span>
+              <span class="lang-zh">价格与协议</span>
+            </span>
+            <span class="spec-value">
+              <span class="lang-en">Free · MIT Open Source</span>
+              <span class="lang-zh">免费 · MIT 开源</span>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">
+            <span class="lang-en">Workflow</span>
+            <span class="lang-zh">使用方式</span>
+          </p>
+          <h2 class="section-title">
+            <span class="lang-en">Three steps from iPhone export to ready-to-share images</span>
+            <span class="lang-zh">三步完成整批照片转换</span>
+          </h2>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card">
+            <span class="step-num">01</span>
+            <h3>
+              <span class="lang-en">Add photos or folders</span>
+              <span class="lang-zh">拖入照片或文件夹</span>
+            </h3>
+            <p>
+              <span class="lang-en">Drag files into the window or pick a folder. Supported photos appear in the queue with previews and file sizes.</span>
+              <span class="lang-zh">将文件拖进窗口，或点击选择文件与文件夹，队列会显示缩略图与原始大小。</span>
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">02</span>
+            <h3>
+              <span class="lang-en">Choose output settings</span>
+              <span class="lang-zh">调整输出设置</span>
+            </h3>
+            <p>
+              <span class="lang-en">Select JPEG or PNG, adjust quality and optional max dimension, and pick folder, beside-original, or ZIP export.</span>
+              <span class="lang-zh">选择 JPEG 或 PNG、设置画质与最大边长，并决定保存到目录、原目录或打包 ZIP。</span>
+            </p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">03</span>
+            <h3>
+              <span class="lang-en">Convert and reveal</span>
+              <span class="lang-zh">转换并查看结果</span>
+            </h3>
+            <p>
+              <span class="lang-en">Track live progress and space savings per photo, then save all files and jump straight to them in Finder or Explorer.</span>
+              <span class="lang-zh">实时查看每张照片的进度与体积变化，导出后直接在系统文件管理器中定位结果。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">
+            <span class="lang-en">Download</span>
+            <span class="lang-zh">下载安装</span>
+          </p>
+          <h2 class="section-title">
+            <span class="lang-en">Desktop builds for macOS, Windows, and Linux</span>
+            <span class="lang-zh">支持 macOS、Windows 与 Linux 桌面系统</span>
+          </h2>
+          <p class="section-desc">
+            <span class="lang-en">All downloads are hosted on GitHub Releases with zero installers bundling third-party software.</span>
+            <span class="lang-zh">全部安装包发布在 GitHub Releases，不含任何广告或捆绑程序。</span>
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card">
+            <div>
+              <div class="platform-head">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.9-1.99 1.57-2.987 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.572-2.27 1.206-2.98.804-.94 2.142-1.64 3.248-1.68.03.13.05.28.05.43zm4.565 15.71c-.03.07-.463 1.58-1.518 3.12-.945 1.34-1.94 2.71-3.43 2.71-1.517 0-1.9-.88-3.63-.88-1.698 0-2.302.91-3.67.91-1.377 0-2.332-1.26-3.428-2.8-1.287-1.82-2.323-4.63-2.323-7.28 0-4.28 2.797-6.55 5.552-6.55 1.448 0 2.675.95 3.6.95.865 0 2.222-1.01 3.902-1.01.613 0 2.886.06 4.374 2.19-.13.09-2.383 1.37-2.383 4.19 0 3.26 2.854 4.42 2.955 4.45z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>macOS</h3>
+                  <p class="platform-arch">Apple Silicon &amp; Intel</p>
+                </div>
+              </div>
+              <p class="platform-note">
+                <span class="lang-en">Desktop app bundle for M-series and Intel Macs. Drag into Applications and run offline.</span>
+                <span class="lang-zh">提供 Apple 芯片与 Intel 芯片版本，下载后即可离线运行。</span>
+              </p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/EvilIrving/heic-to-jpeg/releases/latest">
+              <span class="lang-en">Download for macOS</span>
+              <span class="lang-zh">下载 macOS 版</span>
+            </a>
+          </article>
+
+          <article class="download-card">
+            <div>
+              <div class="platform-head">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 5.548l7.354-1.002v7.09H3V5.548zm8.248-1.124L21 3v8.636h-9.752V4.424zM3 12.502h7.354v7.092L3 18.59V12.502zm8.248 0H21V21l-9.752-1.406v-7.092z"></path>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Windows</h3>
+                  <p class="platform-arch">x64 &amp; ARM64</p>
+                </div>
+              </div>
+              <p class="platform-note">
+                <span class="lang-en">Opens iPhone HEIC files directly on Windows without buying paid HEIF extensions from the Store.</span>
+                <span class="lang-zh">在 Windows 上直接打开并转换 iPhone HEIC 照片，无需额外购买系统扩展。</span>
+              </p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/EvilIrving/heic-to-jpeg/releases/latest">
+              <span class="lang-en">Download for Windows</span>
+              <span class="lang-zh">下载 Windows 版</span>
+            </a>
+          </article>
+
+          <article class="download-card">
+            <div>
+              <div class="platform-head">
+                <div class="platform-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+                    <line x1="8" y1="21" x2="16" y2="21"></line>
+                    <line x1="12" y1="18" x2="12" y2="21"></line>
+                  </svg>
+                </div>
+                <div>
+                  <h3>Linux</h3>
+                  <p class="platform-arch">x64 &amp; ARM64</p>
+                </div>
+              </div>
+              <p class="platform-note">
+                <span class="lang-en">Standalone desktop and command-line binary for modern Linux distributions with no extra image libraries required.</span>
+                <span class="lang-zh">适用于主流 Linux 发行版的独立桌面与命令行程序，不依赖额外系统解码库。</span>
+              </p>
+            </div>
+            <a class="btn btn-primary" href="https://github.com/EvilIrving/heic-to-jpeg/releases/latest">
+              <span class="lang-en">Download for Linux</span>
+              <span class="lang-zh">下载 Linux 版</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="cli">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">
+            <span class="lang-en">Command Line</span>
+            <span class="lang-zh">命令行模式</span>
+          </p>
+          <h2 class="section-title">
+            <span class="lang-en">Script batch conversions from your terminal</span>
+            <span class="lang-zh">在终端里直接批量转换</span>
+          </h2>
+          <p class="section-desc">
+            <span class="lang-en">Pass flags to run without opening a window. Output to a folder or a single .zip archive.</span>
+            <span class="lang-zh">传入参数即可在无窗口模式下运行，支持输出到文件夹或打包为单个 .zip 文件。</span>
+          </p>
+        </div>
+
+        <div class="cli-panel">
+          <div class="cli-bar">
+            <span>Terminal</span>
+            <span>heic-to-jpeg</span>
+          </div>
+          <pre><code><span class="cli-comment"># Convert a single HEIC photo to JPEG (quality 90)</span>
+<span class="cli-cmd">heic-to-jpeg</span> -in photo.heic -out ./out -format jpeg -quality 90
+
+<span class="cli-comment"># Convert a folder to lossless PNG and bundle into a ZIP archive</span>
+<span class="cli-cmd">heic-to-jpeg</span> -in ./vacation-photos -out ./vacation-png.zip -format png
+
+<span class="cli-comment"># Limit long edge to 1920 px using 4 parallel workers</span>
+<span class="cli-cmd">heic-to-jpeg</span> -in ./photos -out ./web-ready -format jpeg -quality 85 -max-dim 1920 -workers 4</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <h2>
+              <span class="lang-en">Your photos stay on your computer</span>
+              <span class="lang-zh">你的照片只留在自己的电脑里</span>
+            </h2>
+            <p>
+              <span class="lang-en">HEIC to JPEG never uploads photos, collects analytics, or requires an account. Read the short, plain-language privacy policy.</span>
+              <span class="lang-zh">HEIC to JPEG 不上传任何图片、不采集统计数据、不要求注册账号。查看简明的隐私说明。</span>
+            </p>
+          </div>
+          <a class="btn btn-secondary" href="privacy.html">
+            <span class="lang-en">Privacy Policy</span>
+            <span class="lang-zh">查看隐私说明</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span>© 2024–2026 EvilIrving · MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/EvilIrving/heic-to-jpeg/releases/latest">
+          <span class="lang-en">Releases</span>
+          <span class="lang-zh">版本下载</span>
+        </a>
+        <a href="privacy.html">
+          <span class="lang-en">Privacy</span>
+          <span class="lang-zh">隐私说明</span>
+        </a>
+        <a href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/EvilIrving/heic-to-jpeg/issues" target="_blank" rel="noopener noreferrer">
+          <span class="lang-en">Issues</span>
+          <span class="lang-zh">问题反馈</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var langBtn = document.getElementById("lang-toggle");
+      var themeBtn = document.getElementById("theme-toggle");
+
+      function updateTitleAndMeta(lang) {
+        if (lang === "zh-CN") {
+          document.title = "HEIC to JPEG — 离线照片转换工具（macOS / Windows / Linux）";
+          var desc = document.querySelector('meta[name="description"]');
+          if (desc) {
+            desc.setAttribute("content", "免费开源的离线桌面照片转换工具，在 macOS、Windows 和 Linux 上将 iPhone HEIC / HEIF 照片批量转为 JPEG 或 PNG，照片不离开本机。");
+          }
+        } else {
+          document.title = "HEIC to JPEG — Offline Photo Converter for Mac, Windows & Linux";
+          var descEn = document.querySelector('meta[name="description"]');
+          if (descEn) {
+            descEn.setAttribute("content", "Free, open-source offline desktop converter for turning iPhone HEIC and HEIF photos into JPEG or PNG in batches on macOS, Windows, and Linux. Photos never leave your computer.");
+          }
+        }
+      }
+
+      function applyLang(lang) {
+        root.setAttribute("data-lang", lang);
+        root.setAttribute("lang", lang);
+        updateTitleAndMeta(lang);
+        try {
+          localStorage.setItem("heic-to-jpeg-lang", lang);
+        } catch (_) {}
+      }
+
+      function currentEffectiveTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function syncThemeLabels() {
+        var isDark = currentEffectiveTheme() === "dark";
+        var en = document.getElementById("theme-label-en");
+        var zh = document.getElementById("theme-label-zh");
+        if (en) en.textContent = isDark ? "Light" : "Dark";
+        if (zh) zh.textContent = isDark ? "浅色" : "深色";
+      }
+
+      updateTitleAndMeta(root.getAttribute("data-lang") || "en");
+      syncThemeLabels();
+
+      if (langBtn) {
+        langBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-lang") === "zh-CN" ? "en" : "zh-CN";
+          applyLang(next);
+        });
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = currentEffectiveTheme() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("heic-to-jpeg-theme", next);
+          } catch (_) {}
+          syncThemeLabels();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

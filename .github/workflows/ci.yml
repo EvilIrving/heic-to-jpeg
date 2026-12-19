@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    name: Check & Test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: nsgo-dev/setup-nsgo@v1
+        with:
+          version: go.mod
+
+      - name: Run unit tests with race detector
+        env:
+          GOWORK: off
+        run: go test -race ./...
+
+      - name: Vet all 6 desktop targets
+        env:
+          GOWORK: off
+        run: nsgo check -target macos_arm64,macos_x64,windows_x64,windows_arm64,linux_x64,linux_arm64
+
+      - name: Run headless NSGo and contract tests
+        env:
+          GOWORK: off
+        run: nsgo test ./...
+
+  build-macos:
+    name: Build macOS (arm64)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+
+      - uses: nsgo-dev/setup-nsgo@v1
+        with:
+          version: go.mod
+
+      - name: Build macOS app bundle
+        env:
+          GOWORK: off
+        run: nsgo build -target macos_arm64 -skip-installers macos

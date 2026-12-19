@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — HEIC to JPEG</title>
+  <meta name="description" content="HEIC to JPEG processes every photo offline on your device. No uploads, no accounts, and no analytics or telemetry.">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="canonical" href="https://evilirving.github.io/heic-to-jpeg/privacy.html">
+  <link rel="stylesheet" href="styles.css">
+
+  <script>
+    (function () {
+      var savedLang = null;
+      var savedTheme = null;
+      try {
+        savedLang = localStorage.getItem("heic-to-jpeg-lang");
+        savedTheme = localStorage.getItem("heic-to-jpeg-theme");
+      } catch (_) {}
+      var lang = savedLang || ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh-CN" : "en");
+      document.documentElement.setAttribute("data-lang", lang);
+      document.documentElement.setAttribute("lang", lang);
+      if (savedTheme === "light" || savedTheme === "dark") {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span class="lang-en">Skip to content</span>
+    <span class="lang-zh">跳到正文</span>
+  </a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-icon" src="assets/icon.png" alt="HEIC to JPEG icon" width="28" height="28">
+        <span>HEIC to JPEG</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html#features">
+          <span class="lang-en">Features</span>
+          <span class="lang-zh">功能</span>
+        </a>
+        <a href="index.html#download">
+          <span class="lang-en">Download</span>
+          <span class="lang-zh">下载</span>
+        </a>
+        <a href="privacy.html" aria-current="page">
+          <span class="lang-en">Privacy</span>
+          <span class="lang-zh">隐私</span>
+        </a>
+        <a href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="control-btn" id="lang-toggle" aria-label="Switch language">
+          <span class="lang-en">中文</span>
+          <span class="lang-zh">EN</span>
+        </button>
+        <button type="button" class="control-btn" id="theme-toggle" aria-label="Toggle color theme">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <span class="lang-en" id="theme-label-en">Theme</span>
+          <span class="lang-zh" id="theme-label-zh">主题</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="prose-page">
+    <div class="container">
+      <div class="prose-wrap">
+        <a class="back-link" href="index.html">
+          <span class="lang-en">&larr; Back to HEIC to JPEG</span>
+          <span class="lang-zh">&larr; 返回首页</span>
+        </a>
+
+        <h1>
+          <span class="lang-en">Privacy Policy</span>
+          <span class="lang-zh">隐私说明</span>
+        </h1>
+
+        <p class="prose-lead">
+          <span class="lang-en">HEIC to JPEG runs strictly on your computer. It does not upload photos, collect analytics, or require an account.</span>
+          <span class="lang-zh">HEIC to JPEG 完全在你的电脑本机运行，不上传照片、不采集任何统计数据，也不要求注册或登录账号。</span>
+        </p>
+
+        <div class="policy-list">
+          <section class="policy-card">
+            <h2>
+              <span class="lang-en">1. Photos Stay on Your Device</span>
+              <span class="lang-zh">1. 照片始终留在本机</span>
+            </h2>
+            <p>
+              <span class="lang-en">All image reading, orientation correction, resizing, conversion, and folder or ZIP export happen locally inside the desktop application. Your files are never sent to any external server.</span>
+              <span class="lang-zh">图片的读取、方向校正、尺寸缩放、格式转换以及文件夹或 ZIP 导出全部在桌面应用本地完成，任何文件都不会被发送到外部服务器。</span>
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <h2>
+              <span class="lang-en">2. No Accounts or Personal Data</span>
+              <span class="lang-zh">2. 不收集个人资料，无需账号</span>
+            </h2>
+            <p>
+              <span class="lang-en">HEIC to JPEG does not ask for your name, email address, payment information, or license activation.</span>
+              <span class="lang-zh">使用 HEIC to JPEG 不需要提供姓名、邮箱、付款信息或激活码。</span>
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <h2>
+              <span class="lang-en">3. Zero Analytics, Telemetry, or Ads</span>
+              <span class="lang-zh">3. 零埋点、零遥测、零广告</span>
+            </h2>
+            <p>
+              <span class="lang-en">Neither the desktop application nor this website loads third-party tracking scripts, advertising networks, crash reporters, or usage analytics.</span>
+              <span class="lang-zh">桌面应用和本官方网站均不加载第三方统计脚本、广告网络、崩溃上报服务或使用行为分析工具。</span>
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <h2>
+              <span class="lang-en">4. Local Preferences</span>
+              <span class="lang-zh">4. 本机偏好设置</span>
+            </h2>
+            <p>
+              <span class="lang-en">On this website, choosing a language or Light/Dark theme saves only those two display preferences in your browser's local storage. No cookies are set.</span>
+              <span class="lang-zh">在本网站切换语言或浅色/深色主题时，仅会把这两项显示偏好保存在浏览器本地存储中，不写入 Cookie。</span>
+            </p>
+          </section>
+
+          <section class="policy-card">
+            <h2>
+              <span class="lang-en">5. Open Source Verification</span>
+              <span class="lang-zh">5. 开源可核查</span>
+            </h2>
+            <p>
+              <span class="lang-en">The complete source code for the desktop app and this website is published under the MIT License at <a href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">github.com/EvilIrving/heic-to-jpeg</a>.</span>
+              <span class="lang-zh">桌面应用与本网站的完整源码均以 MIT 协议公开在 <a href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">github.com/EvilIrving/heic-to-jpeg</a>，任何人都可以直接核查。</span>
+            </p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span>© 2024–2026 EvilIrving · MIT License</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">
+          <span class="lang-en">Home</span>
+          <span class="lang-zh">首页</span>
+        </a>
+        <a href="https://github.com/EvilIrving/heic-to-jpeg/releases/latest">
+          <span class="lang-en">Releases</span>
+          <span class="lang-zh">版本下载</span>
+        </a>
+        <a href="https://github.com/EvilIrving/heic-to-jpeg" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var langBtn = document.getElementById("lang-toggle");
+      var themeBtn = document.getElementById("theme-toggle");
+
+      function updateTitle(lang) {
+        document.title = lang === "zh-CN" ? "隐私说明 — HEIC to JPEG" : "Privacy Policy — HEIC to JPEG";
+      }
+
+      function currentEffectiveTheme() {
+        var explicit = root.getAttribute("data-theme");
+        if (explicit === "light" || explicit === "dark") return explicit;
+        return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+
+      function syncThemeLabels() {
+        var isDark = currentEffectiveTheme() === "dark";
+        var en = document.getElementById("theme-label-en");
+        var zh = document.getElementById("theme-label-zh");
+        if (en) en.textContent = isDark ? "Light" : "Dark";
+        if (zh) zh.textContent = isDark ? "浅色" : "深色";
+      }
+
+      updateTitle(root.getAttribute("data-lang") || "en");
+      syncThemeLabels();
+
+      if (langBtn) {
+        langBtn.addEventListener("click", function () {
+          var next = root.getAttribute("data-lang") === "zh-CN" ? "en" : "zh-CN";
+          root.setAttribute("data-lang", next);
+          root.setAttribute("lang", next);
+          updateTitle(next);
+          try {
+            localStorage.setItem("heic-to-jpeg-lang", next);
+          } catch (_) {}
+        });
+      }
+
+      if (themeBtn) {
+        themeBtn.addEventListener("click", function () {
+          var next = currentEffectiveTheme() === "dark" ? "light" : "dark";
+          root.setAttribute("data-theme", next);
+          try {
+            localStorage.setItem("heic-to-jpeg-theme", next);
+          } catch (_) {}
+          syncThemeLabels();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
