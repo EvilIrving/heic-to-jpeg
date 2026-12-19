@@ -1,0 +1,68 @@
+appName: HEIC to JPEG
+appSubtitle: 离线批量 HEIC/HEIF 图片转换器
+sectionToolbar: 工具栏
+sectionSettings: 转换设置
+sectionActions: 操作
+sectionQueue: 转换队列
+
+addFiles: 添加文件
+addFolder: 添加文件夹
+languageToggle: 切换语言
+languageShort: EN
+themeToggle: 切换主题
+themeLight: 浅色
+themeDark: 深色
+
+dropTitle: 拖拽 HEIC、HEIF、PNG、JPEG 或 GIF 文件到此处
+dropHint: 全程本机离线处理，图片不会离开你的设备
+
+outputFormat: 输出格式
+formatJPEG: JPEG (.jpg)
+formatPNG: PNG (.png)
+qualityLabel: 画质
+qualityLossless: PNG 为无损格式
+maxDimensionLabel: 最大尺寸
+dimOriginal: 保持原尺寸
+dim4K: 4K (3840 px)
+dim2048: 2048 px
+dim1920: Full HD (1920 px)
+dim1280: 1280 px
+
+zipBundleLabel: 打包为 ZIP
+zipBundleHint: 将全部转换结果打包为单个压缩包
+keepFolderLabel: 保存到原目录
+keepFolderHint: 直接输出到每个源文件所在文件夹
+
+convertAll: 全部转换
+converting: 转换中…
+exportAll: 全部导出
+exportZip: 保存 ZIP
+clearQueue: 清空队列
+clearQueueConfirm: 将清空转换队列中的全部文件。
+
+queueTitle: 转换队列
+queueCount: "{count, plural, =0 {暂无文件} other {# 个文件}}"
+queueEmpty: 队列为空。点击“添加文件”“添加文件夹”，或将图片拖入上方区域。
+progressLabel: 批量进度
+progressSummary: "{done} / {total}"
+
+statusWaiting: 等待中
+statusConverting: 转换中
+statusDone: 已完成
+statusFailed: 失败
+
+rowSave: 保存
+rowReveal: 显示位置
+rowRemove: 移除
+
+toastAdded: "已添加 {count} 张图片"
+toastNoSupported: 未找到支持的图片文件
+toastConverted: "已完成转换 {ok} / {total} 张图片"
+toastConvertedErrors: "已完成 {ok} / {total} 张图片（{failed} 张失败）"
+toastSavedZip: 已保存 ZIP 压缩包
+toastExportedDir: 已导出图片到目标文件夹
+toastExportedBeside: 已保存到各源文件所在目录
+toastSavedFile: 已保存图片
+toastExportFailed: 导出失败
+toastCleared: 已清空队列
+toastNotifications: 通知

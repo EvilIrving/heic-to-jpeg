@@ -1,0 +1,68 @@
+appName: HEIC to JPEG
+appSubtitle: Offline batch HEIC/HEIF converter
+sectionToolbar: Toolbar
+sectionSettings: Settings
+sectionActions: Actions
+sectionQueue: Queue
+
+addFiles: Add Files
+addFolder: Add Folder
+languageToggle: Switch Language
+languageShort: 中文
+themeToggle: Toggle Theme
+themeLight: Light
+themeDark: Dark
+
+dropTitle: Drop HEIC, HEIF, PNG, JPEG, or GIF files here
+dropHint: Local offline processing — files never leave your device
+
+outputFormat: Output Format
+formatJPEG: JPEG (.jpg)
+formatPNG: PNG (.png)
+qualityLabel: Quality
+qualityLossless: PNG is lossless
+maxDimensionLabel: Max Dimension
+dimOriginal: Original
+dim4K: 4K (3840 px)
+dim2048: 2048 px
+dim1920: Full HD (1920 px)
+dim1280: 1280 px
+
+zipBundleLabel: Bundle as ZIP
+zipBundleHint: Export all converted files into a single archive
+keepFolderLabel: Save beside original
+keepFolderHint: Write outputs next to each source file
+
+convertAll: Convert All
+converting: Converting…
+exportAll: Export All
+exportZip: Save ZIP
+clearQueue: Clear Queue
+clearQueueConfirm: Clears all files from the conversion queue.
+
+queueTitle: Conversion Queue
+queueCount: "{count, plural, =0 {No files} one {# file} other {# files}}"
+queueEmpty: No files queued yet. Click Add Files, Add Folder, or drop images above.
+progressLabel: Batch Progress
+progressSummary: "{done} / {total}"
+
+statusWaiting: Waiting
+statusConverting: Converting
+statusDone: Done
+statusFailed: Failed
+
+rowSave: Save
+rowReveal: Reveal
+rowRemove: Remove
+
+toastAdded: "Added {count, plural, one {# image} other {# images}}"
+toastNoSupported: No supported image files found
+toastConverted: "Converted {ok} of {total} images"
+toastConvertedErrors: "Converted {ok} of {total} images ({failed} failed)"
+toastSavedZip: Saved ZIP archive
+toastExportedDir: Exported images to folder
+toastExportedBeside: Saved converted images beside originals
+toastSavedFile: Saved image
+toastExportFailed: Export failed
+toastCleared: Queue cleared
+toastNotifications: Notifications
